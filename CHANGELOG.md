@@ -1,3 +1,10 @@
+## 1.0.4
+
+- Added a customer-focused Azure Marketplace overview.
+- Added Marketplace discovery tags.
+- Added documentation, repository, privacy policy, license, and support links.
+- Prepared the extension listing for public release.
+
 # Changelog
 
 ## 1.0.3

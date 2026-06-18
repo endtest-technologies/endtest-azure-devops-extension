@@ -2,9 +2,9 @@
   "manifestVersion": 1,
   "id": "endtest-azure-pipelines",
   "name": "Endtest for Azure DevOps",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "publisher": "endtest-technologies",
-  "description": "Run Endtest automated tests from Azure Pipelines, wait for completion, publish results, and gate deployments.",
+  "description": "Trigger Endtest automated web and mobile tests from Azure Pipelines, publish results, and block deployments when tests fail.",
   "public": false,
   "categories": [
     "Azure Pipelines"
@@ -19,7 +19,7 @@
   },
   "content": {
     "details": {
-      "path": "README.md"
+      "path": "overview.md"
     },
     "license": {
       "path": "LICENSE"
@@ -37,6 +37,15 @@
     },
     "getstarted": {
       "uri": "https://endtest.io/docs/integrations/azure-devops"
+    },
+    "learn": {
+      "uri": "https://endtest.io/docs"
+    },
+    "privacypolicy": {
+      "uri": "https://endtest.io/privacy-policy"
+    },
+    "license": {
+      "uri": "https://github.com/endtest-technologies/endtest-azure-devops-extension/blob/main/LICENSE"
     }
   },
   "repository": {
@@ -68,6 +77,9 @@
     },
     {
       "path": "SECURITY.md"
+    },
+    {
+      "path": "overview.md"
     }
   ],
   "contributions": [
@@ -127,5 +139,14 @@
         "name": "EndtestRun"
       }
     }
+  ],
+  "tags": [
+    "Endtest",
+    "test automation",
+    "end-to-end testing",
+    "Azure Pipelines",
+    "CI/CD",
+    "deployment gates",
+    "software testing"
   ]
 }
