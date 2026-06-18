@@ -1,6 +1,6 @@
 {
   "name": "endtest-azure-devops-extension",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "private": true,
   "description": "Official Endtest extension for Azure DevOps Pipelines",
   "scripts": {

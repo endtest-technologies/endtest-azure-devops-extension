@@ -2,10 +2,10 @@
   "manifestVersion": 1,
   "id": "endtest-azure-pipelines",
   "name": "Endtest for Azure DevOps",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "publisher": "endtest-technologies",
   "description": "Trigger Endtest automated web and mobile tests from Azure Pipelines, publish results, and block deployments when tests fail.",
-  "public": false,
+  "public": true,
   "categories": [
     "Azure Pipelines"
   ],
