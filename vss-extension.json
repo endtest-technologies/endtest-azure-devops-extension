@@ -1,0 +1,131 @@
+{
+  "manifestVersion": 1,
+  "id": "endtest-azure-pipelines",
+  "name": "Endtest for Azure DevOps",
+  "version": "1.0.3",
+  "publisher": "endtest-technologies",
+  "description": "Run Endtest automated tests from Azure Pipelines, wait for completion, publish results, and gate deployments.",
+  "public": false,
+  "categories": [
+    "Azure Pipelines"
+  ],
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "icons": {
+    "default": "images/extension-icon.png"
+  },
+  "content": {
+    "details": {
+      "path": "README.md"
+    },
+    "license": {
+      "path": "LICENSE"
+    },
+    "changelog": {
+      "path": "CHANGELOG.md"
+    }
+  },
+  "links": {
+    "home": {
+      "uri": "https://endtest.io"
+    },
+    "support": {
+      "uri": "https://endtest.io/contact"
+    },
+    "getstarted": {
+      "uri": "https://endtest.io/docs/integrations/azure-devops"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "uri": "https://github.com/endtest-technologies/endtest-azure-devops-extension"
+  },
+  "branding": {
+    "color": "rgb(20, 24, 35)",
+    "theme": "dark"
+  },
+  "files": [
+    {
+      "path": "EndtestRun/task.json"
+    },
+    {
+      "path": "EndtestRun/dist"
+    },
+    {
+      "path": "EndtestRun/node_modules"
+    },
+    {
+      "path": "README.md"
+    },
+    {
+      "path": "LICENSE"
+    },
+    {
+      "path": "CHANGELOG.md"
+    },
+    {
+      "path": "SECURITY.md"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "endtest-service-endpoint",
+      "description": "Service connection for Endtest App ID and App Code credentials.",
+      "type": "ms.vss-endpoint.service-endpoint-type",
+      "targets": [
+        "ms.vss-endpoint.endpoint-types"
+      ],
+      "properties": {
+        "name": "endtest",
+        "displayName": "Endtest",
+        "url": {
+          "displayName": "Endtest URL",
+          "helpText": "Use https://app.endtest.io/"
+        },
+        "authenticationSchemes": [
+          {
+            "type": "ms.vss-endpoint.endpoint-auth-scheme-basic",
+            "inputDescriptors": [
+              {
+                "id": "username",
+                "name": "App ID",
+                "description": "Your Endtest App ID.",
+                "inputMode": "textbox",
+                "validation": {
+                  "isRequired": true,
+                  "dataType": "string"
+                }
+              },
+              {
+                "id": "password",
+                "name": "App Code",
+                "description": "Your Endtest App Code.",
+                "inputMode": "passwordbox",
+                "isConfidential": true,
+                "validation": {
+                  "isRequired": true,
+                  "dataType": "string"
+                }
+              }
+            ]
+          }
+        ],
+        "helpMarkDown": "[Read the Endtest Azure DevOps integration guide](https://endtest.io/docs/integrations/azure-devops)"
+      }
+    },
+    {
+      "id": "endtest-run-task",
+      "description": "Run Endtest tests and wait for the results.",
+      "type": "ms.vss-distributed-task.task",
+      "targets": [
+        "ms.vss-distributed-task.tasks"
+      ],
+      "properties": {
+        "name": "EndtestRun"
+      }
+    }
+  ]
+}

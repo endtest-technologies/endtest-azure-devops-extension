@@ -1,0 +1,18 @@
+node_modules/
+EndtestRun/node_modules/
+EndtestRun/dist/
+dist/
+*.vsix
+.DS_Store
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+*.vsix
+
+# Local files
+.env
+.DS_Store

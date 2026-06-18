@@ -1,0 +1,153 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Microsoft/azure-pipelines-task-lib/master/tasks.schema.json",
+  "id": "48cca5a9-95af-4f73-a7f5-269b49dfcbcc",
+  "name": "EndtestRun",
+  "friendlyName": "Run Endtest Tests",
+  "description": "Trigger one or more Endtest executions, wait for completion, publish results, and optionally fail the pipeline.",
+  "helpMarkDown": "[Endtest Azure DevOps documentation](https://endtest.io/docs/integrations/azure-devops)",
+  "category": "Test",
+  "author": "Endtest Technologies",
+  "visibility": [
+    "Build",
+    "Release"
+  ],
+  "demands": [],
+  "version": {
+    "Major": 1,
+    "Minor": 0,
+    "Patch": 3
+  },
+  "minimumAgentVersion": "2.206.1",
+  "instanceNameFormat": "Run Endtest tests",
+  "inputs": [
+    {
+      "name": "endtestService",
+      "type": "connectedService:endtest",
+      "label": "Endtest service connection",
+      "defaultValue": "",
+      "required": false,
+      "helpMarkDown": "Recommended. Stores the App ID and App Code securely. Credentials embedded in the API request take precedence for backward compatibility."
+    },
+    {
+      "name": "apiRequest",
+      "type": "string",
+      "label": "Endtest API request",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "Paste the complete Endtest API request. The task adds App ID and App Code from the service connection when they are not already present."
+    },
+    {
+      "name": "timeoutMinutes",
+      "type": "string",
+      "label": "Timeout in minutes",
+      "defaultValue": "30",
+      "required": true,
+      "helpMarkDown": "Allowed range: 1 to 1440 minutes."
+    },
+    {
+      "name": "pollIntervalSeconds",
+      "type": "string",
+      "label": "Polling interval in seconds",
+      "defaultValue": "30",
+      "required": true,
+      "helpMarkDown": "Allowed range: 5 to 300 seconds."
+    },
+    {
+      "name": "resultsFormat",
+      "type": "pickList",
+      "label": "Results format",
+      "defaultValue": "json-light",
+      "required": true,
+      "options": {
+        "json-light": "json-light",
+        "json": "json"
+      },
+      "helpMarkDown": "Use json-light unless detailed logs and media data are required."
+    },
+    {
+      "name": "failPipeline",
+      "type": "boolean",
+      "label": "Fail pipeline when Endtest reports failures or errors",
+      "defaultValue": "true",
+      "required": false
+    },
+    {
+      "name": "publishSummary",
+      "type": "boolean",
+      "label": "Publish pipeline summary",
+      "defaultValue": "true",
+      "required": false
+    },
+    {
+      "name": "publishTestResults",
+      "type": "boolean",
+      "label": "Publish execution-level JUnit results",
+      "defaultValue": "true",
+      "required": false,
+      "helpMarkDown": "Publishes one Azure DevOps test result for each Endtest execution."
+    },
+    {
+      "name": "testRunTitle",
+      "type": "string",
+      "label": "Azure DevOps test run title",
+      "defaultValue": "Endtest automated tests",
+      "required": false
+    }
+  ],
+  "outputVariables": [
+    {
+      "name": "executionCount",
+      "description": "Number of Endtest executions."
+    },
+    {
+      "name": "hashes",
+      "description": "Comma-separated Endtest execution hashes."
+    },
+    {
+      "name": "resultUrls",
+      "description": "Comma-separated Endtest result URLs."
+    },
+    {
+      "name": "testCases",
+      "description": "Total Endtest test cases."
+    },
+    {
+      "name": "passed",
+      "description": "Total passed assertions or test cases returned by Endtest."
+    },
+    {
+      "name": "failed",
+      "description": "Total failures returned by Endtest."
+    },
+    {
+      "name": "errors",
+      "description": "Total errors returned by Endtest."
+    },
+    {
+      "name": "status",
+      "description": "Final Endtest status: passed or failed."
+    }
+  ],
+  "execution": {
+    "Node20_1": {
+      "target": "dist/index.js"
+    }
+  },
+  "restrictions": {
+    "commands": {
+      "mode": "any"
+    },
+    "settableVariables": {
+      "allowed": [
+        "executionCount",
+        "hashes",
+        "resultUrls",
+        "testCases",
+        "passed",
+        "failed",
+        "errors",
+        "status"
+      ]
+    }
+  }
+}

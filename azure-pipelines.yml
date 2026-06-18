@@ -1,0 +1,38 @@
+trigger:
+  - main
+
+pr:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '20.x'
+    displayName: Use Node.js 20
+
+  - script: npm ci
+    displayName: Install packaging dependencies
+
+  - script: npm ci --prefix EndtestRun
+    displayName: Install task dependencies
+
+  - script: npm test --prefix EndtestRun
+    displayName: Run unit tests
+
+  - script: npm run build --prefix EndtestRun
+    displayName: Compile TypeScript
+
+  - script: npm prune --omit=dev --prefix EndtestRun
+    displayName: Keep production task dependencies
+
+  - script: npx tfx extension create --manifest-globs vss-extension.json --output-path dist
+    displayName: Package VSIX
+
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: dist
+      artifact: endtest-azure-devops-extension
+    displayName: Publish VSIX artifact

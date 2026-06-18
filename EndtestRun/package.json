@@ -1,0 +1,24 @@
+{
+  "name": "endtest-azure-devops-task",
+  "version": "1.0.3",
+  "private": true,
+  "description": "Azure Pipelines task for running Endtest tests",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsx --test tests/**/*.test.ts",
+    "clean": "rm -rf dist coverage",
+    "package:prepare": "npm run clean && npm run build && npm prune --omit=dev"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "azure-pipelines-task-lib": "5.2.11"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}

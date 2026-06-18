@@ -1,0 +1,19 @@
+{
+  "name": "endtest-azure-devops-extension",
+  "version": "1.0.3",
+  "private": true,
+  "description": "Official Endtest extension for Azure DevOps Pipelines",
+  "scripts": {
+    "install:task": "npm ci --prefix EndtestRun",
+    "test": "npm test --prefix EndtestRun",
+    "build": "npm run build --prefix EndtestRun",
+    "prepare:task": "npm ci --prefix EndtestRun && npm test --prefix EndtestRun && npm run build --prefix EndtestRun && npm prune --omit=dev --prefix EndtestRun",
+    "package": "npm run prepare:task && tfx extension create --manifest-globs vss-extension.json --output-path dist && npm run verify:package",
+    "package:rev": "npm run prepare:task && tfx extension create --manifest-globs vss-extension.json --rev-version --output-path dist",
+    "verify:package": "node scripts/verify-vsix.mjs"
+  },
+  "devDependencies": {
+    "jszip": "^3.10.1",
+    "tfx-cli": "0.23.1"
+  }
+}
